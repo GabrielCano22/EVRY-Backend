@@ -22,7 +22,12 @@ export class UsersService {
     return this.prisma.user.update({
       where: { id: userId },
       data: {
-        ...dto,
+        // Accept the legacy request shape without changing the registration value.
+        name: dto.name,
+        goals: dto.goals,
+        trackCycle: dto.trackCycle,
+        avgCycleLen: dto.avgCycleLen,
+        avgPeriodLen: dto.avgPeriodLen,
         birthDate: dto.birthDate ? new Date(dto.birthDate) : undefined,
       },
       select: {
